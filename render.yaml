@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hush-chat
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: CHANNEL_KEY
+        generateValue: true
